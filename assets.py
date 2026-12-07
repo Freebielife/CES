@@ -15,11 +15,20 @@ DOMAIN = re.compile(r"(?:[a-z0-9-]+\.)+ton")
 BURN_NOTIFICATION = "0x7bdd97de"
 DECIMALS = 9
 HOLDER_LIMIT = 100
+_last_tonapi_request = None
+TONAPI_INTERVAL = 1.25
 
 
 def fetch(path, attempts=3, *, api=API):
+    global _last_tonapi_request
     for attempt in range(attempts):
         try:
+            if api.rstrip('/') == API:
+                if _last_tonapi_request is not None:
+                    delay = TONAPI_INTERVAL - (time.monotonic() - _last_tonapi_request)
+                    if delay > 0:
+                        time.sleep(delay)
+                _last_tonapi_request = time.monotonic()
             request = Request(api + path, headers={"Accept": "application/json", "User-Agent": "CES-data/1.0"})
             with urlopen(request, timeout=20) as response:
                 return json.load(response)
@@ -28,7 +37,14 @@ def fetch(path, attempts=3, *, api=API):
                 raise
             if attempt + 1 == attempts:
                 raise
-            time.sleep(2 ** (attempt + 1))
+            delay = 2 ** (attempt + 1)
+            if isinstance(error, HTTPError) and error.code == 429:
+                delay = max(delay, 5 * (attempt + 1))
+                try:
+                    delay = max(delay, min(60, float(error.headers.get('Retry-After', 0))))
+                except (AttributeError, TypeError, ValueError):
+                    pass
+            time.sleep(delay)
 
 
 def raw_address(value):
