@@ -1,109 +1,42 @@
-# TON Observatory Template
+# swap.coffee Observatory
 
-Общая основа для создания обсерваторий токенов TON. **Это отдельный репозиторий,
-который не читает исходники, настройки или данные из работающего Ludoman.**
-Ludoman можно развивать независимо. Его DEV-кошелёк и специальные NFT/стейкинг-метки
-не входят в настройки новых проектов.
+## О проекте / токене
 
-Версия основы: **2.0.0**. Правила работы: [AGENTS.md](AGENTS.md).
-Актуальные согласованные требования: [TON-observatories-changes.md](docs/TON-observatories-changes.md).
-Реализация и проверки: [FOUNDATION_V2.md](docs/FOUNDATION_V2.md). История v1 сохранена отдельно.
+swap.coffee — агрегатор обменов в сети TON. CES — служебный токен проекта; его контракт указан в официальном SDK. В метаданных команда заявляет о преимуществах для держателей, включая участие в доходах протокола; это самоописание проекта, а не обещание доходности обсерватории.
 
-## Создание нового проекта
+Краткое описание по указанным первичным источникам.
 
-Нужны контракт токена, репозиторий, выбранный флаг и канал проекта. Логотип
-первой карточки берётся из метаданных токена или с указанного сайта проекта.
-Если чего-то не хватает, сначала уточняем нужные сведения, не выдумываем их.
-В README каждого репозитория добавляется описание проекта/токена со ссылками
-на первичные источники и датой проверки. Самоописание из метаданных отмечается
-отдельно. Правила и формат: [описания проектов](docs/PROJECT_DESCRIPTIONS.md).
+Источники (проверены 2026-12-07):
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 -m scripts.discover_project \
-  --token TOKEN_CONTRACT \
-  --github OWNER/NEW_REPOSITORY \
-  --channel https://t.me/PROJECT_CHANNEL \
-  --flag-file /absolute/path/to/approved-token-emoji.webp \
-  --output /absolute/path/to/new-observatory
-```
+- <https://github.com/swapcoffee/sdk>
+- <https://tonapi.io/v2/jettons/EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1>
+- <https://t.me/swap_coffee>
 
-`--website https://PROJECT_WEBSITE` задаёт официальный сайт для резервного поиска
-логотипа. Вместо `--flag-file` можно явно выбрать `--flag-key` из подготовленного
-каталога (`--flag-key 095`, например, для подтверждённого DYOR) или `--flag-emoji`.
-Все 200 позиций исходного нумерованного набора доступны локально в анимированном WebP;
-номер по названию токена не угадывается. В новый сайт копируется только выбранный
-флаг и общие сервисные значки; утверждённая пользователем статическая замена допустима.
+Generated from https://github.com/Freebielife/TON-Observatory-Template.
 
-Команда определяет метаданные, ищет поддерживаемые пулы с успешными обменами,
-создаёт отдельный проект, собирает данные и проверяет самостоятельный `index.html`.
-`--prepare-only` создаёт исходники без запросов сбора истории и сборки HTML.
-`--description-file /path/to/description.json` задаёт описание по изученным
-официальным источникам. Без него используется содержательное самоописание из
-метаданных; при отсутствии описания README явно сообщает об этом.
-Для заранее проверенной конфигурации:
+Run python3 -m scripts.refresh_observatory; python3 build.py; python3 verify.py.
+Publish index.html in TON Sites only after independent on-chain verification.
+Данные собираются только из подтверждённых ответов источников; отсутствующие и неполные разделы отмечаются отдельно.
+Confirmed native TON and canonical USDT swaps are supported. Primary pair is selected at verified discovery. FDV is not circulating market cap. Pool, JVault and TON Raffles checks run daily; unknown sources retain their last verified data. Custom project badges remain independently configured.
+Configure your GitHub workflow scheduler before launch.
 
-```bash
-python3 -m scripts.scaffold_observatory --config /path/to/project.json --output /path/to/new-observatory
-```
+Foundation version: 2.0.0. Holders show 10, expandable to top 20.
+`project.json` is the per-project specification. Contract/pool/precision changes require regenerating from the factory; do not reuse another token's snapshot.
+Run `python3 build.py` for an atomic bundle and `build/report.json` size report.
+No external fonts, scripts or images are needed to render the saved page. Fresh data checks and manual wallet lookups require network access.
+Cloudflare dispatch registration and GitHub repository access remain separate deployment steps. No credentials go into HTML.
 
-Каждый созданный проект содержит собственные исходники и данные. Генератор
-отказывается перезаписывать непустой каталог. Корень шаблона не является сайтом
-токена: сюда не загружаются рыночные снимки и не запускается обновление Ludoman.
+## Настройки CES
 
-## Что входит
+- Контракт: `EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1`.
+- Точность: 9 знаков; выбранный пользователем флаг: Флаги №022.
+- Основная пара для FDV: CES/TON на DeDust, `EQASPiRWg71ek654d2Tr8iKRMG9KP8uy3Pz54zcYavksg_X5`.
+- Лента проверяет четыре настроенные пары TON/USDT на DeDust и STON.fi. Другие пары и собственная биржа swap.coffee не входят в ленту; статистика не охватывает весь рынок CES.
+- Обе кнопки Kito Trade содержат контракт CES и `ref_freebie`. Открытие карточки и учёт реферала внутри Telegram требуют отдельной проверки.
+- UTON отключён владельцем 7 декабря 2026 года. Удаление UTON из 0814 отложено до следующего обновления каталога, без отдельной перезаливки.
 
-- Один HTML для Resistance Tools / TON Storage, RU/EN и мобильное отображение.
-- Покупки, продажи, сжигания, FDV отдельно от неподтверждённой капитализации обращения.
-- Свёрнутые группы STON.fi, DeDust, TONCO, Moon.cx; суточные проверки и ликвидность.
-- Суточные проверки JVault и TON Raffles; скрытие неподтверждённых карточек стейкинга/заморозки.
-- Две согласованные кнопки баннера, быстрая покупка возле контракта, анимированные флаги и Old Icons.
-- 10 холдеров при открытии, раскрытие до топ-20; отдельные сервисы и контракты.
-- Общие метки OG, Fragment +888, четырёхзначные .ton и сжигания.
-- Справочник Tonkeeper и дополнительные адресные метки с указанными источниками.
-- Сохранение исправных данных при сбоях, статусы разделов, накопление истории.
-- Проверка токена/пулов, атомарная сборка, контроль размера HTML и версия основы.
-- Независимые логотип первого блока и флаг остальных разделов; канал в двух блоках.
+## Запуск
 
-Автоматический сбор сделок поддерживает проверенные прямые пары с TON и каноническим USDT на STON.fi и
-DeDust; первичная пара выбирается по проверенной ликвидности при создании сайта. Иные пары могут отображаться в списке пулов, но их операции не заявляются
-как покрытые общей лентой. Для специальных меток используются отдельные настройки.
+`python3 -m pip install -r requirements.txt`, затем `python3 -m scripts.refresh_observatory`, `python3 build.py`, `python3 verify.py`.
 
-## Публикация и обновления
-
-1. Создать проект и проверить данные, ссылки, флаги и мобильное отображение.
-2. Сохранить его в собственном репозитории. Убедиться, что снимок загружается из него.
-3. Проверить ручной GitHub Actions и подключить репозиторий к существующему
-   Cloudflare-планировщику с интервалом 30 минут и правами GitHub-токена.
-4. Опубликовать проверенный `index.html` через согласованный TON Storage / RT.
-5. Отдельно подтвердить, что опубликована нужная версия и обновления действительно работают.
-
-Создание шаблона не развёртывает Worker, не создаёт секреты, не изменяет DNS и не
-публикует TON Storage bag. Исходник планировщика и **пустой пример реестра** находятся
-в [infrastructure/cloudflare-runner](infrastructure/cloudflare-runner). Рабочий
-планировщик существующих сайтов продолжает работать независимо; перед его
-обновлением необходимо сохранить полный действующий список репозиториев.
-
-## Независимость от Ludoman
-
-`reference/` содержит локально зафиксированные заготовки интерфейса и коллекторов.
-Исторические названия внутри них — маркеры для преобразования генератором.
-Они не являются настройками нового токена. Эти файлы не нужно публиковать как сайт.
-Генератор читает только локальные заготовки; их хеши проверяются по
-`REFERENCE_MANIFEST.json`. Источник переноса указан в `ORIGIN.json` только для
-истории происхождения и никогда не загружается при создании сайта.
-
-## Проверки
-
-```bash
-python3 -m scripts.check_reference
-python3 -m unittest discover -s tests -t . -p 'test_*.py'
-node --test tests/*.test.cjs
-node --test infrastructure/cloudflare-runner/tests/*.test.mjs
-```
-
-CI выполняет проверки без секретов и сбора рыночных данных. Синтетические адреса и
-изображения в тестах — тестовые примеры, их нельзя выдавать за реальные данные.
-
-Подробнее: [оформление](docs/BRANDING_STANDARD.md),
-[данные и сборка v2](docs/FOUNDATION_V2.md), [порядок работы](docs/PROJECT_WORKFLOW.md).
+Обновление запускается через push или workflow_dispatch. Подключение CES вместо UTON в действующий Cloudflare Worker пока не подтверждено; пустой пример реестра из шаблона нельзя развёртывать поверх рабочего расписания. Публикация main не является загрузкой HTML в TON Storage.

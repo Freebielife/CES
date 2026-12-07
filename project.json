@@ -1,0 +1,114 @@
+{
+  "slug": "ces",
+  "name": "swap.coffee",
+  "symbol": "CES",
+  "master": "EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1",
+  "decimals": 9,
+  "github": {
+    "owner": "Freebielife",
+    "repo": "CES"
+  },
+  "pools": [
+    {
+      "address": "EQASPiRWg71ek654d2Tr8iKRMG9KP8uy3Pz54zcYavksg_X5",
+      "dex": "dedust",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQASPiRWg71ek654d2Tr8iKRMG9KP8uy3Pz54zcYavksg_X5/events?limit=100"
+    },
+    {
+      "address": "EQBqg596nW5TA9cfUePEFGnyw1V0F560v7Qg3KYku5iXU217",
+      "dex": "stonfi",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQBqg596nW5TA9cfUePEFGnyw1V0F560v7Qg3KYku5iXU217/events?limit=100"
+    },
+    {
+      "address": "EQASAG-u7blQPMNTmXZzFyPo_NUR8cuekLPvyS_39JKMGJYA",
+      "dex": "dedust",
+      "quote": "USDT",
+      "evidence": "https://tonapi.io/v2/accounts/EQASAG-u7blQPMNTmXZzFyPo_NUR8cuekLPvyS_39JKMGJYA/events?limit=100",
+      "quote_master": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
+      "quote_decimals": 6
+    },
+    {
+      "address": "EQBB4BdzKIACAjJO5-nbPy0iDTf1oieCE9DIJZg834ubDgHL",
+      "dex": "stonfi",
+      "quote": "TON",
+      "evidence": "https://tonapi.io/v2/accounts/EQBB4BdzKIACAjJO5-nbPy0iDTf1oieCE9DIJZg834ubDgHL/events?limit=100"
+    }
+  ],
+  "primary_pool": "EQASPiRWg71ek654d2Tr8iKRMG9KP8uy3Pz54zcYavksg_X5",
+  "links": {
+    "website": "https://swap.coffee",
+    "telegram": "https://t.me/swap_coffee",
+    "x": "https://x.com/swap_coffee_ton"
+  },
+  "services": {
+    "UQD4uGNdB4a3f52mYOZf0x1nCmdd1DAvrLppL0a1cetTYCQx": "Binance",
+    "EQDPfqI17W9lF-3OmAJu92GOn22BoTMdTmW6cY4s0V-ArRRY": "Bybit"
+  },
+  "engine_version": "2.0.0",
+  "discovery": {
+    "checkedAt": 1796667335,
+    "sources": [
+      "https://tonapi.io/v2/jettons/EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1",
+      "https://api.geckoterminal.com/api/v2/networks/ton/tokens/EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1/pools?page=1"
+    ],
+    "primaryPoolPolicy": "largest indexed USD liquidity among swap-verified supported TON/USDT pools"
+  },
+  "project_description": {
+    "text": "swap.coffee — агрегатор обменов в сети TON. CES — служебный токен проекта; его контракт указан в официальном SDK. В метаданных команда заявляет о преимуществах для держателей, включая участие в доходах протокола; это самоописание проекта, а не обещание доходности обсерватории.",
+    "origin": "reviewed_sources",
+    "sources": [
+      "https://github.com/swapcoffee/sdk",
+      "https://tonapi.io/v2/jettons/EQCl0S4xvoeGeFGijTzicSA8j6GiiugmJW5zxQbZTUntre-1",
+      "https://t.me/swap_coffee"
+    ],
+    "checked_at": "2026-12-07"
+  },
+  "flag_catalog_key": "022",
+  "logo_file": "web/project-logo.webp",
+  "logo_origin": "token_metadata",
+  "logo_source": "https://github.com/swap-coffee/pic/blob/main/swapcoffeelogo.png?raw=true",
+  "service_provenance": {
+    "0:f8b8635d0786b77f9da660e65fd31d670a675dd4302facba692f46b571eb5360": {
+      "category": "custody",
+      "source": "User-provided attribution, 2026-11-22; ownership not independently verified"
+    },
+    "0:cf7ea235ed6f6517edce98026ef7618e9f6d81a1331d4e65ba718e2cd15f80ad": {
+      "category": "custody",
+      "source": "User-provided attribution, 2026-11-22; ownership not independently verified"
+    }
+  },
+  "flag_source": "TONecoFlags #022 (original WebM, alpha-preserving animated WebP)",
+  "template_repository": "Freebielife/TON-Observatory-Template",
+  "max_html_bytes": 2500000,
+  "ui": {
+    "holders_initial": 10,
+    "holders_expanded": 20
+  },
+  "methodology": {
+    "valuation": "FDV only: last observed configured primary quote × total supply; circulating supply unverified",
+    "primary_pool": "EQASPiRWg71ek654d2Tr8iKRMG9KP8uy3Pz54zcYavksg_X5",
+    "sellers": "verified TON and USDT swaps",
+    "holders": "balances excluding known services and identified contracts; unclassified accounts may remain until verified",
+    "burns": "accepted burn notifications and zero-address transfers shown as distinct evidence",
+    "usd": "USDT approximates USD; TON/USD historical rates",
+    "history": "incremental confirmed swaps; missing intervals remain partial",
+    "primary_quote": "TON",
+    "circulating_supply_status": "unverified"
+  },
+  "branding": {
+    "hero": {
+      "origin": "token_metadata",
+      "source": "https://github.com/swap-coffee/pic/blob/main/swapcoffeelogo.png?raw=true",
+      "file": "web/project-logo.webp"
+    },
+    "sectionFlag": {
+      "source": "TONecoFlags #022 (original WebM, alpha-preserving animated WebP)",
+      "catalogueKey": "022",
+      "emoji": null,
+      "file": "web/project-flag.webp"
+    },
+    "channel": "https://t.me/swap_coffee"
+  }
+}
